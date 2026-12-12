@@ -1,11 +1,54 @@
 {
-  "name": "panda-browser",
-  "version": "1.0.0",
+  "name": "panda",
+  "productName": "Panda",
+  "version": "2.0.0-alpha",
+  "description": "El navegador oficial de Erik",
+  "homepage": "https://panda.erikhub.com",
+  "author": "Panda Inc <support@erikhub.com>",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder --windows nsis",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.erik.panda",
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["deb"],
+      "icon": "source/logo.png",
+      "category": "Network",
+      "maintainer": "Erik <contacto@erikhub.com>"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "source/logo.ico"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "source/logo.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^26.15.3"
   }
 }
